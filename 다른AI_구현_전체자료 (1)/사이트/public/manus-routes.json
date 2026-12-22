@@ -1,0 +1,20 @@
+{
+  "routes": [
+    {
+      "path": "/",
+      "title": "입시정보 홈"
+    },
+    {
+      "path": "/#undergrad",
+      "title": "학부입학안내"
+    },
+    {
+      "path": "/#guidelines",
+      "title": "수시모집 모집요강"
+    },
+    {
+      "path": "/#results",
+      "title": "합격자조회 · 비공식 예시"
+    }
+  ]
+}

@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>부산대학교 입학정보</title>
+  <link rel="stylesheet" href="/tailwind.css" />
+  <link rel="icon" type="image/png" href="/icon.png" />
+  <!-- Google Fonts: Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================
+       [공통 기본 스타일]
+       - Noto Sans KR 폰트 적용, 가로 스크롤 방지
+    ========================================================= */
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans KR', sans-serif;
+      color: #222;
+      background-color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* 화면 전환용 섹션 스타일 */
+    .view-section {
+      display: none;
+      width: 100%;
+    }
+    .view-section.active {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================
+       [화면 1 전용] 입시정보 홈(포털) 배경 및 카드
+    ========================================================= */
+    .portal-bg {
+      background:
+        radial-gradient(ellipse at 20% 20%, rgba(186, 230, 253, 0.55) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 25%, rgba(254, 249, 195, 0.45) 0%, transparent 50%),
+        linear-gradient(180deg, #62c1ec 0%, #bfe6f7 26%, #f8fafc 46%, #88a87e 68%, #3c5439 86%, #1f2e1f 100%);
+      position: relative;
+    }
+    .portal-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .portal-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.28);
+    }
+
+    /* =========================================================
+       [화면 2 전용] 학부입학안내 메인 히어로 및 공지 카드
+    ========================================================= */
+    .undergrad-hero-bg {
+      background:
+        linear-gradient(180deg, rgba(16, 24, 32, 0.62) 0%, rgba(20, 28, 30, 0.66) 60%, rgba(15, 22, 18, 0.78) 100%),
+        radial-gradient(circle at 18% 72%, rgba(120, 82, 48, 0.55) 0%, transparent 40%),
+        radial-gradient(circle at 82% 28%, rgba(180, 62, 44, 0.4) 0%, transparent 32%),
+        linear-gradient(135deg, #2d3d2f 0%, #3a3f34 45%, #232a24 100%);
+    }
+    .notice-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .notice-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
+    }
+    .notice-ribbon {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 92px;
+      height: 34px;
+      background: linear-gradient(135deg, rgba(190, 232, 224, 0.7) 0%, rgba(190, 232, 224, 0.7) 45%, rgba(199, 217, 240, 0.75) 45%, rgba(199, 217, 240, 0.75) 75%, rgba(235, 243, 242, 0.9) 75%);
+      clip-path: polygon(22% 0%, 100% 0%, 100% 100%, 0% 100%);
+      pointer-events: none;
+    }
+
+    /* =========================================================
+       [화면 3·4 전용] 서브 배너 및 PDF 뷰어 스크롤바
+    ========================================================= */
+    .sub-banner-bg {
+      background:
+        linear-gradient(90deg, rgba(220, 240, 250, 0.78) 0%, rgba(255, 255, 255, 0.42) 55%, rgba(210, 235, 245, 0.62) 100%),
+        linear-gradient(180deg, #98d3f2 0%, #d8eef9 52%, #7ea575 75%, #486b42 100%);
+    }
+    .pdf-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+    .pdf-scroll::-webkit-scrollbar-track { background: #2b2d30; }
+    .pdf-scroll::-webkit-scrollbar-thumb { background: #5c6066; border-radius: 4px; }
+
+    /* 푸터 PNU Link 드롭다운 */
+    .pnu-link-menu { display: none; }
+    .pnu-link-menu.open { display: block; }
+  </style>
+
+  <style>
+    :root { --pnu-navy:#07366f; --pnu-green:#078b68; --pnu-gold:#e9a52a; --ink:#172334; --muted:#64748b; }
+    html { scroll-behavior:smooth; }
+    body { color:var(--ink); background:#f7f9fc; letter-spacing:-.018em; }
+    button, input, select { font:inherit; }
+    button { cursor:pointer; transition:background-color .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease; }
+    button:focus-visible, input:focus-visible, select:focus-visible { outline:3px solid rgba(14,165,233,.55); outline-offset:2px; }
+    .view-section.active { min-height:100svh; }
+    .portal-bg { background:
+      radial-gradient(ellipse at 12% 15%,rgba(255,255,255,.25),transparent 38%),
+      radial-gradient(ellipse at 90% 22%,rgba(245,190,86,.22),transparent 32%),
+      linear-gradient(145deg,#0d4772 0%,#397b9a 34%,#dce9e6 65%,#5f8269 100%); }
+    .portal-card { border-radius:12px; overflow:hidden; box-shadow:0 14px 35px rgba(9,35,60,.18); }
+    .portal-card > div { border-radius:8px; }
+    .portal-card:hover { transform:translateY(-7px); box-shadow:0 22px 42px rgba(9,35,60,.26); }
+    .undergrad-hero-bg { background:
+      linear-gradient(110deg,rgba(5,24,43,.88),rgba(7,40,58,.70)),
+      radial-gradient(circle at 75% 20%,#2e6d66,transparent 40%),
+      linear-gradient(135deg,#172b3b,#263e39); }
+    .notice-card { border:1px solid rgba(226,232,240,.9); border-radius:10px; min-height:176px; padding:22px; box-shadow:0 7px 20px rgba(15,23,42,.10); }
+    .notice-card:hover { transform:translateY(-5px); box-shadow:0 15px 30px rgba(15,23,42,.16); border-color:#b8d5e9; }
+    .notice-ribbon { opacity:.65; }
+    header { z-index:10; }
+    #view-undergrad > header, #view-guidelines > header, #view-results > header { position:sticky; top:0; }
+    .sub-banner-bg { background:
+      radial-gradient(circle at 82% 30%,rgba(255,255,255,.8),transparent 30%),
+      linear-gradient(110deg,#dceef8,#f2f8fb 58%,#dcebe2); }
+    .sub-banner-bg h1 { letter-spacing:-.055em; }
+    #view-guidelines main, #view-results main { max-width:1120px; }
+    #view-guidelines main > .grid, #view-results main > .grid { border-radius:8px; overflow:hidden; }
+    #view-guidelines main > .border, #view-results main > form { border-radius:8px; }
+    #view-guidelines button, #view-results button { border-radius:5px; }
+    input[type=text], select { border-radius:5px; min-height:40px; padding-left:12px; padding-right:12px; }
+    #custom-modal > div { border-radius:12px; }
+    #custom-modal #modal-body { overflow-wrap:anywhere; }
+    #mobile-menu-drawer > div { width:min(88vw,340px); }
+    footer { margin-top:auto; }
+
+    @media(max-width:640px) {
+      .portal-bg { padding-top:38px; padding-bottom:38px; }
+      .portal-card > div { height:205px; padding-top:28px; padding-bottom:28px; }
+      .undergrad-hero-bg { padding-top:34px; padding-bottom:90px; }
+      .undergrad-hero-bg h1 { line-height:1.45; }
+      .notice-card { min-height:145px; }
+      .sub-banner-bg { height:112px; }
+      #view-guidelines main, #view-results main { padding-top:22px; }
+      #view-guidelines main > .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      #view-guidelines main > .grid button { padding:11px 5px; }
+
+    }
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; }
+    }
+  </style>
+
+<style>
+#custom-modal.hidden{display:none}
+#custom-modal.flex{display:flex;position:fixed;inset:0;background:#10284499;align-items:center;justify-content:center;z-index:60;padding:12px}
+#custom-modal>div{background:white;width:min(440px,100%);max-height:92dvh;overflow:auto}
+#modal-header{display:flex;align-items:center;justify-content:space-between;color:white;padding:12px 18px}
+#modal-body{padding:18px;word-break:keep-all}
+#modal-body .border-dashed{background:#fff5d9;padding:10px;text-align:center;color:#824500}
+</style><style>
+#lookup[hidden],#outcome[hidden],#feedback:empty,#mobile-menu-drawer.hidden{display:none!important}
+#outcome{text-align:center;scroll-margin-top:110px;outline:none;color:#182434;word-break:keep-all}
+#outcome .summary{border:1px solid #dbe2e8;padding:30px 12px}
+#outcome svg{display:block;margin:auto}
+#outcome h3{font-size:clamp(20px,3vw,26px);margin:16px auto;line-height:1.6;font-weight:bold}
+#outcome strong{color:#008264}
+#outcome b{display:inline-block;padding:9px 16px;color:#794608;background:#fff5d9;font-size:14px}
+#outcome dl{display:grid;grid-template-columns:1fr 1fr;margin:36px 0;border-top:3px solid #21b992;text-align:left}
+#outcome dl div{display:grid;grid-template-columns:35% 1fr;border-bottom:1px solid #ccd3da}
+#outcome dt,#outcome dd{margin:0;padding:24px 12px;overflow-wrap:anywhere}
+#outcome dt{text-align:center;background:#f6f7f8;font-weight:700}
+#again,#lookupForm button{padding:12px 48px;background:#008467;color:white;border:0;font-weight:bold}
+@media(max-width:740px){#outcome dl{grid-template-columns:1fr;font-size:14px}#outcome dt,#outcome dd{padding:18px 8px}#outcome h3{max-width:245px}}
+</style><style>
+
+#checkResult{position:relative;z-index:12;pointer-events:auto;touch-action:manipulation;min-height:46px;cursor:pointer}
+#checkResult:active{background:#004f42;transform:translateY(2px)}
+#feedback{font-weight:600;text-align:center}
+#lookupForm>div:last-child{display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 0 56px}
+</style></head>
+<body>
+
+  <!-- =========================================================
+       [화면 1] 입시정보 홈 (포털 게이트웨이)
+       - 상단 중앙 부산대 로고
+       - 4개 입학홈페이지 컬러 카드 (학부 클릭 시 화면 2로 이동)
+  ========================================================= -->
+  <section id="view-portal" class="view-section active justify-between bg-white">
+    <header class="w-full bg-white h-[76px] flex items-center justify-center border-b border-gray-100 px-4">
+      <button onclick="switchView('portal')" class="flex items-center gap-2.5 focus:outline-none">
+        <svg class="w-10 h-10 shrink-0" viewBox="0 0 64 64" fill="none" aria-label="부산대학교 심볼">
+          <circle cx="32" cy="32" r="29" stroke="#003876" stroke-width="2.5" fill="#fff"/>
+          <circle cx="32" cy="32" r="22" stroke="#003876" stroke-width="1.2" fill="#fff"/>
+          <path d="M18 35C18 27 24 21 32 21C40 21 46 27 46 35H18Z" fill="#008b63"/>
+          <path d="M22 35V28H42V35" stroke="#fff" stroke-width="1.8"/>
+          <path d="M27 35V28M32 35V28M37 35V28" stroke="#fff" stroke-width="1.8"/>
+          <text x="32" y="16" text-anchor="middle" fill="#003876" font-size="6.2" font-weight="700">부산대학교</text>
+          <text x="32" y="51" text-anchor="middle" fill="#003876" font-size="4.4" font-weight="700">PUSAN NATIONAL</text>
+        </svg>
+        <div class="text-left leading-tight">
+          <div class="text-[22px] sm:text-[24px] font-bold tracking-[0.08em] text-[#003876]">부산대학교</div>
+          <div class="text-[9px] sm:text-[10px] font-semibold tracking-[0.06em] text-[#003876]">PUSAN NATIONAL UNIVERSITY</div>
+        </div>
+      </button>
+    </header>
+
+    <main class="portal-bg flex-1 flex items-center justify-center px-4 py-16">
+      <div class="w-full max-w-[920px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <!-- 카드 1: 학부 -->
+        <div onclick="switchView('undergrad')" class="portal-card bg-[#0f4362] text-white p-2.5 shadow-xl cursor-pointer">
+          <div class="border border-white/60 h-[250px] flex flex-col items-center justify-between py-9 px-4 text-center">
+            <div>
+              <h2 class="text-[20px] font-bold">학부</h2>
+              <p class="text-[19px] font-light mt-0.5">입학홈페이지</p>
+              <p class="text-[12px] text-white/85 mt-2">Undergraduate School</p>
+            </div>
+            <button type="button" onclick="event.stopPropagation(); switchView('undergrad')" class="px-6 py-2 rounded-full border border-white/80 text-[12px] font-medium hover:bg-white hover:text-[#0f4362] transition-colors">
+              바로가기 &gt;
+            </button>
+          </div>
+        </div>
+
+        <!-- 카드 2: 대학원 -->
+        <div onclick="showInfoModal('대학원 입학홈페이지', '일반대학원 입학 안내는 공식 입학정보 홈페이지에서 확인할 수 있습니다.')" class="portal-card bg-[#008b63] text-white p-2.5 shadow-xl cursor-pointer">
+          <div class="border border-white/60 h-[250px] flex flex-col items-center justify-between py-9 px-4 text-center">
+            <div>
+              <h2 class="text-[20px] font-bold">대학원</h2>
+              <p class="text-[19px] font-light mt-0.5">입학홈페이지</p>
+              <p class="text-[12px] text-white/85 mt-2">Graduate School</p>
+            </div>
+            <button type="button" class="px-6 py-2 rounded-full border border-white/80 text-[12px] font-medium hover:bg-white hover:text-[#008b63] transition-colors">
+              바로가기 &gt;
+            </button>
+          </div>
+        </div>
+
+        <!-- 카드 3: 전문대학원 -->
+        <div onclick="showInfoModal('전문대학원 입학홈페이지', '전문대학원 입학 안내는 공식 입학정보 홈페이지에서 확인할 수 있습니다.')" class="portal-card bg-[#0066cc] text-white p-2.5 shadow-xl cursor-pointer">
+          <div class="border border-white/60 h-[250px] flex flex-col items-center justify-between py-9 px-4 text-center">
+            <div>
+              <h2 class="text-[20px] font-bold">전문대학원</h2>
+              <p class="text-[19px] font-light mt-0.5">입학홈페이지</p>
+              <p class="text-[12px] text-white/85 mt-2 leading-tight">Professional<br/>Graduate Schools</p>
+            </div>
+            <button type="button" class="px-6 py-2 rounded-full border border-white/80 text-[12px] font-medium hover:bg-white hover:text-[#0066cc] transition-colors">
+              바로가기 &gt;
+            </button>
+          </div>
+        </div>
+
+        <!-- 카드 4: 특수대학원 -->
+        <div onclick="showInfoModal('특수대학원 입학홈페이지', '특수대학원 입학 안내는 공식 입학정보 홈페이지에서 확인할 수 있습니다.')" class="portal-card bg-[#8e4c14] text-white p-2.5 shadow-xl cursor-pointer">
+          <div class="border border-white/60 h-[250px] flex flex-col items-center justify-between py-9 px-4 text-center">
+            <div>
+              <h2 class="text-[20px] font-bold">특수대학원</h2>
+              <p class="text-[19px] font-light mt-0.5">입학홈페이지</p>
+              <p class="text-[12px] text-white/85 mt-2 leading-tight">Special<br/>Graduate Schools</p>
+            </div>
+            <button type="button" class="px-6 py-2 rounded-full border border-white/80 text-[12px] font-medium hover:bg-white hover:text-[#8e4c14] transition-colors">
+              바로가기 &gt;
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="w-full bg-[#333333] text-[#d4d4d4] text-[11px] py-3.5 text-center">
+      COPYRIGHT 2016 PUSAN NATIONAL UNIVERSITY. ALL RIGHTS RESERVED.
+    </footer>
+  </section>
+
+  <!-- =========================================================
+       [화면 2] 학부입학안내 메인 (10개 공지 카드 그리드)
+       - X 버튼: 화면 1(포털)로 복귀
+       - 수시모집 메뉴 / 하단 확인 버튼: 화면 3(모집요강) 이동
+       - 합격자 관련 카드: 화면 4(합격자조회) 이동
+  ========================================================= -->
+  <section id="view-undergrad" class="view-section bg-[#1b221d]">
+    <!-- 상단 유틸리티 바 -->
+    <div class="w-full bg-[#003876] text-white text-[12px]">
+      <div class="max-w-[1200px] mx-auto px-4 h-[34px] flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <button onclick="showInfoModal('일반대학원', '일반대학원 입학 안내입니다.')" class="hover:underline">일반대학원</button>
+          <button onclick="showInfoModal('전문대학원', '전문대학원 입학 안내입니다.')" class="hover:underline">전문대학원</button>
+          <button onclick="showInfoModal('특수대학원', '특수대학원 입학 안내입니다.')" class="hover:underline">특수대학원</button>
+        </div>
+        <div class="flex items-center gap-4">
+          <button onclick="switchView('portal')" class="hover:underline font-medium">입시정보 홈</button>
+          <button onclick="showInfoModal('부산대학교', '부산대학교 대표 홈페이지로 이동합니다.')" class="hover:underline">부산대학교 바로가기 &gt;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 메인 GNB 헤더 -->
+    <header class="w-full bg-white border-b border-gray-200">
+      <div class="max-w-[1200px] mx-auto pl-4 h-[64px] flex items-center justify-between">
+        <button onclick="switchView('undergrad')" class="flex items-center gap-2 shrink-0">
+          <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="29" stroke="#003876" stroke-width="2.5" fill="#fff"/>
+            <circle cx="32" cy="32" r="22" stroke="#003876" stroke-width="1.2" fill="#fff"/>
+            <path d="M18 35C18 27 24 21 32 21C40 21 46 27 46 35H18Z" fill="#008b63"/>
+          </svg>
+          <div class="text-left leading-none">
+            <div class="text-[16px] font-bold text-[#003876]">부산대학교</div>
+            <div class="text-[7px] font-semibold text-[#003876]">PUSAN NATIONAL UNIVERSITY</div>
+          </div>
+          <span class="h-5 w-[1px] bg-gray-300 mx-1.5"></span>
+          <span class="text-[15px] font-bold text-[#003876]">학부입학안내</span>
+        </button>
+
+        <nav class="hidden lg:flex items-center gap-6 text-[14px] font-semibold text-[#222]">
+          <button onclick="switchView('guidelines')" class="hover:text-[#003876]">수시모집</button>
+          <button onclick="showInfoModal('정시모집', '정시모집 안내 메뉴입니다.')" class="hover:text-[#003876]">정시모집</button>
+          <button onclick="showInfoModal('편입학', '편입학 안내 메뉴입니다.')" class="hover:text-[#003876]">편입학</button>
+          <button onclick="showInfoModal('재외국민', '재외국민 전형 안내 메뉴입니다.')" class="hover:text-[#003876]">재외국민</button>
+          <button onclick="showInfoModal('Int\'l student', 'International Student Admissions')" class="hover:text-[#003876]">Int’l student</button>
+          <button onclick="showInfoModal('입학도우미', '입학도우미 메뉴입니다.')" class="hover:text-[#003876]">입학도우미</button>
+          <button onclick="showInfoModal('입학정보', '입학정보 메뉴입니다.')" class="hover:text-[#003876]">입학정보</button>
+          <button onclick="showInfoModal('학교정보', '학교정보 메뉴입니다.')" class="hover:text-[#003876]">학교정보</button>
+        </nav>
+
+        <div class="flex items-center h-full">
+          <button onclick="switchView('portal')" title="입시정보 홈으로 닫기" class="w-[54px] h-full flex items-center justify-center text-[#003876] hover:bg-gray-100">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+          <button onclick="toggleMobileMenu()" title="전체메뉴" class="w-[58px] h-full bg-[#f5a623] hover:bg-[#e09416] text-white flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 히어로 영역 및 10개 공지 카드 그리드 -->
+    <main class="undergrad-hero-bg flex-1 px-4 py-12 flex flex-col items-center relative">
+      <div class="text-center text-white mb-9">
+        <p class="text-[18px] sm:text-[21px] font-light tracking-wide">Arise PNU 같이 더 높게</p>
+        <h1 class="text-[26px] sm:text-[34px] font-light mt-1">
+          대한민국 미래의 새로운 길, <span class="font-bold">부산대학교</span>
+        </h1>
+      </div>
+
+      <div class="w-full max-w-[1040px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- 카드 1 -->
+        <div onclick="switchView('results')" class="notice-card bg-white p-5 min-h-[164px] cursor-pointer shadow-md flex flex-col justify-between">
+          <div class="notice-ribbon"></div>
+          <div>
+            <span class="inline-block bg-[#f5a623] text-white text-[11px] font-bold px-3 py-1 rounded-[2px]">수시</span>
+            <p class="text-[12px] text-[#555] mt-4">2027학년도 수시</p>
+            <h3 class="text-[15px] font-bold text-[#111] mt-1 leading-snug">대학 신입생 장학 대상자 조회</h3>
+          </div>
+        </div>
+        <!-- 카드 2 -->
+        <div onclick="switchView('results')" class="notice-card bg-white p-5 min-h-[164px] cursor-pointer shadow-md flex flex-col justify-between">
+          <div class="notice-ribbon"></div>
+          <div>
+            <span class="inline-block bg-[#f5a623] text-white text-[11px] font-bold px-3 py-1 rounded-[2px]">수시</span>
+            <p class="text-[12px] text-[#555] mt-4">2027학년도 수시 및 재외국민</p>
+            <h3 class="text-[15px] font-bold text-[#111] mt-1 leading-snug">합격자 문서등록 안내</h3>
+          </div>
+        </div>
+        <!-- 카드 3 -->
+        <div onclick="switchView('results')" class="notice-card bg-white p-5 min-h-[164px] cursor-pointer shadow-md flex flex-col justify-between">
+          <div class="notice-ribbon"></div>
+          <div>
+            <span class="inline-block bg-[#f5a623] text-white text-[11px] font-bold px-3 py-1 rounded-[2px]">수시</span>
+            <p class="text-[12px] text-[#555] mt-4">2027학년도 대학입학전형</p>
+            <h3 class="text-[15px] font-bold text-[#111] mt-1 leading-snug">수시모집 합격자 공고</h3>
+          </div>
+        </div>
+        <!-- 카드 4 -->
+        <div onclick="switchView('results')" class="notice-card bg-white p-5 min-h-[164px] cursor-pointer shadow-md flex flex-col justify-between">
+          <div class="notice-ribbon"></div>
+          <div>
+            <span class="inline-block bg-[#f5a623] text-white text-[11px] font-bold px-3 py-1 rounded-[2px]">수시</span>
+            <p class="text-[12px] text-[#555] mt-4">2027학년도 수시 및 재외국민</p>
+            <h3 class="text-[15px] font-bold text-[#111] mt-1 leading-snug">합격자 유의사항 안내</h3>
+          </div>
+        </div>
+        <!-- 카드 5 -->
+        <div onclick="switchView('results')" class="notice-card bg-white p-5 min-h-[164px] cursor-pointer shadow-md flex flex-col justify-between">
+          <div class="notice-ribbon"></div>
+          <div>
+            <span class="inline-block bg-[#f5a623] text-white text-[11px] font-bold px-3 py-1 rounded-[2px]">수시</span>
+            <p class="text-[12px] text-[#555] mt-4">2027학년도 수시모집</p>
+            <h3 class="text-[15px] font-bold text-[#111] mt-1 leading-snug">충원합격자 발표 일정 안내</h3>
+          </div>
+        </div>
+        <!-- 카드 6 -->
+        <div onclick="switchView('guidelines')" class="notice-card bg-white p-5 min-h-[164px] cursor-pointer shadow-md flex flex-col justify-between">
+          <div class="notice-ribbon"></div>
+          <div>
+            <span class="inline-block bg-[#00a8e8] text-white text-[11px] font-bold px-3 py-1 rounded-[2px]">정시</span>
+            <h3 class="text-[15px] font-bold text-[#111] mt-6 leading-snug">2027학년도 정시모집요강 통합 안내</h3>
+          </div>
+        </div>
+        <!-- 카드 7 -->
+        <div onclick="switchView('guidelines')" class="notice-card bg-white p-5 min-h-[164px] cursor-pointer shadow-md flex flex-col justify-between">
+          <div class="notice-ribbon"></div>
+          <div>
+            <span class="inline-block bg-[#f5a623] text-white text-[11px] font-bold px-3 py-1 rounded-[2px]">수시</span>
+            <p class="text-[12px] text-[#555] mt-4">2027학년도 수시모집</p>
+            <h3 class="text-[15px] font-bold text-[#111] mt-1 leading-snug">원서 기재사항 수정</h3>
+          </div>
+        </div>
+        <!-- 카드 8 -->
+        <div onclick="showInfoModal('지방 국립대 전액장학금 안내', '2027학년도 신입생 대상 전액장학금 신청 및 지급 기준 안내입니다.')" class="notice-card bg-white p-5 min-h-[164px] cursor-pointer shadow-md flex flex-col justify-between">
+          <div class="notice-ribbon"></div>
+          <div>
+            <span class="inline-block bg-[#2b6cb0] text-white text-[11px] font-bold px-3 py-1 rounded-[2px]">공통</span>
+            <p class="text-[12px] text-[#555] mt-4">2027학년도 신입생</p>
+            <h3 class="text-[15px] font-bold text-[#111] mt-1 leading-snug">지방 국립대 전액장학금 신청 및 지급 안내(★필독)</h3>
+          </div>
+        </div>
+        <!-- 카드 9 -->
+        <div onclick="switchView('results')" class="notice-card bg-white p-5 min-h-[164px] cursor-pointer shadow-md flex flex-col justify-between">
+          <div class="notice-ribbon"></div>
+          <div>
+            <span class="inline-block bg-[#e91e63] text-white text-[11px] font-bold px-3 py-1 rounded-[2px]">외국인</span>
+            <p class="text-[12px] text-[#555] mt-4">2027 Undergraduate</p>
+            <h3 class="text-[15px] font-bold text-[#111] mt-1 leading-snug">Int'l Students 전기 외국인 신편입학 합격자 안내</h3>
+          </div>
+        </div>
+        <!-- 카드 10 -->
+        <div onclick="switchView('guidelines')" class="notice-card bg-white p-5 min-h-[164px] cursor-pointer shadow-md flex flex-col justify-between">
+          <div class="notice-ribbon"></div>
+          <div>
+            <span class="inline-block bg-[#e91e63] text-white text-[11px] font-bold px-3 py-1 rounded-[2px]">외국인</span>
+            <p class="text-[12px] text-[#555] mt-4">2027 Undergraduate</p>
+            <h3 class="text-[15px] font-bold text-[#111] mt-1 leading-snug">Int'l Students 전기추가 외국인 신입학 원서접수…</h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- 하단 확인 버튼 & 체크박스 -->
+      <div class="w-full max-w-[1040px] mt-9 flex flex-col sm:flex-row items-center justify-center gap-4 relative">
+        <button onclick="switchView('guidelines')" class="bg-[#f5a623] hover:bg-[#e09416] text-white font-semibold text-[14px] px-14 py-2.5 rounded-[2px] shadow">
+          확인
+        </button>
+        <label class="sm:absolute sm:right-0 flex items-center gap-2 text-white text-[12px] cursor-pointer select-none">
+          <input type="checkbox" class="w-4 h-4 accent-[#f5a623]" onchange="if(this.checked) switchView('guidelines')" />
+          <span>오늘 하루 동안 열지 않기</span>
+        </label>
+      </div>
+
+      <!-- 우측 하단 플로팅 버튼 (유튜브 / 산지니) -->
+      <div class="fixed right-5 bottom-5 z-40 flex flex-col gap-3">
+        <button onclick="showInfoModal('부산대학교 입학처 유튜브', '공식 입시 유튜브 채널로 연결됩니다.')" title="YouTube" class="w-12 h-12 rounded-full bg-white shadow-lg flex items-center justify-center border-2 border-[#f5a623] hover:scale-105 transition-transform">
+          <svg class="w-6 h-6 text-[#ff0000]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/>
+          </svg>
+        </button>
+        <button onclick="showInfoModal('부산대 마스코트 산지니', 'AI 입학상담 챗봇 산지니입니다.')" title="산지니" class="w-12 h-12 rounded-full bg-white shadow-lg flex items-center justify-center border-2 border-[#f5a623] hover:scale-105 transition-transform">
+          <svg class="w-9 h-9" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="34" r="21" fill="#1e88e5"/>
+            <ellipse cx="32" cy="38" rx="14" ry="12" fill="#e3f2fd"/>
+            <circle cx="26" cy="33" r="3" fill="#111"/>
+            <circle cx="38" cy="33" r="3" fill="#111"/>
+            <polygon points="32,37 27,42 37,42" fill="#ff9800"/>
+          </svg>
+        </button>
+      </div>
+    </main>
+  </section>
+
+  <!-- =========================================================
+       [화면 3] 수시모집 > 모집요강 (캠퍼스 선택 + PDF 뷰어 목업)
+  ========================================================= -->
+  <section id="view-guidelines" class="view-section bg-white">
+    <!-- 상단 유틸리티 바 -->
+    <div class="w-full bg-[#003876] text-white text-[12px]">
+      <div class="max-w-[1200px] mx-auto px-4 h-[34px] flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <button onclick="showInfoModal('일반대학원', '일반대학원 입학 안내입니다.')" class="hover:underline">일반대학원</button>
+          <button onclick="showInfoModal('전문대학원', '전문대학원 입학 안내입니다.')" class="hover:underline">전문대학원</button>
+          <button onclick="showInfoModal('특수대학원', '특수대학원 입학 안내입니다.')" class="hover:underline">특수대학원</button>
+        </div>
+        <div class="flex items-center gap-4">
+          <button onclick="switchView('portal')" class="hover:underline font-medium">입시정보 홈</button>
+          <button onclick="showInfoModal('부산대학교', '부산대학교 대표 홈페이지로 이동합니다.')" class="hover:underline">부산대학교 바로가기 &gt;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 메인 GNB 헤더 -->
+    <header class="w-full bg-white border-b border-gray-200">
+      <div class="max-w-[1200px] mx-auto pl-4 h-[64px] flex items-center justify-between">
+        <button onclick="switchView('undergrad')" class="flex items-center gap-2 shrink-0">
+          <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="29" stroke="#003876" stroke-width="2.5" fill="#fff"/>
+            <circle cx="32" cy="32" r="22" stroke="#003876" stroke-width="1.2" fill="#fff"/>
+            <path d="M18 35C18 27 24 21 32 21C40 21 46 27 46 35H18Z" fill="#008b63"/>
+          </svg>
+          <div class="text-left leading-none">
+            <div class="text-[16px] font-bold text-[#003876]">부산대학교</div>
+            <div class="text-[7px] font-semibold text-[#003876]">PUSAN NATIONAL UNIVERSITY</div>
+          </div>
+          <span class="h-5 w-[1px] bg-gray-300 mx-1.5"></span>
+          <span class="text-[15px] font-bold text-[#003876]">학부입학안내</span>
+        </button>
+
+        <nav class="hidden lg:flex items-center gap-6 text-[14px] font-semibold text-[#222]">
+          <button onclick="switchView('guidelines')" class="text-[#003876]">수시모집</button>
+          <button onclick="showInfoModal('정시모집', '정시모집 안내 메뉴입니다.')" class="hover:text-[#003876]">정시모집</button>
+          <button onclick="showInfoModal('편입학', '편입학 안내 메뉴입니다.')" class="hover:text-[#003876]">편입학</button>
+          <button onclick="showInfoModal('재외국민', '재외국민 전형 안내 메뉴입니다.')" class="hover:text-[#003876]">재외국민</button>
+          <button onclick="showInfoModal('Int\'l student', 'International Student Admissions')" class="hover:text-[#003876]">Int’l student</button>
+          <button onclick="showInfoModal('입학도우미', '입학도우미 메뉴입니다.')" class="hover:text-[#003876]">입학도우미</button>
+          <button onclick="showInfoModal('입학정보', '입학정보 메뉴입니다.')" class="hover:text-[#003876]">입학정보</button>
+          <button onclick="showInfoModal('학교정보', '학교정보 메뉴입니다.')" class="hover:text-[#003876]">학교정보</button>
+        </nav>
+
+        <button onclick="toggleMobileMenu()" class="w-[58px] h-full bg-[#f5a623] hover:bg-[#e09416] text-white flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 서브 배너 -->
+    <div class="sub-banner-bg w-full h-[132px] flex items-center">
+      <div class="max-w-[1200px] w-full mx-auto px-4">
+        <h1 class="text-[32px] font-bold text-[#003876]">수시모집</h1>
+        <p class="text-[13px] text-[#1e293b] mt-1">부산대학교 학부입학을 위한 수시모집 안내 입니다.</p>
+      </div>
+    </div>
+
+    <!-- 브레드크럼 바 -->
+    <div class="w-full border-b border-gray-200 bg-white">
+      <div class="max-w-[1200px] mx-auto px-4 h-[42px] flex items-center justify-between text-[12px] text-[#555]">
+        <div class="flex items-center h-full">
+          <button onclick="switchView('undergrad')" class="px-3 h-full border-r border-gray-200 hover:bg-gray-50 flex items-center" title="메인">🏠</button>
+          <div class="px-4 h-full border-r border-gray-200 flex items-center">수시모집 ▾</div>
+          <div class="px-3 h-full border-r border-gray-200 flex items-center">
+            <select aria-label="하위 메뉴" onchange="switchView(this.value)" class="bg-transparent text-[12px] focus:outline-none cursor-pointer">
+              <option value="guidelines" selected>모집요강</option>
+              <option value="results">합격자조회</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="changeFontScale(-0.08)" class="w-6 h-6 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-100">−</button>
+          <button onclick="changeFontScale(0.08)" class="w-6 h-6 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-100">+</button>
+          <button onclick="window.print()" class="w-6 h-6 rounded-full bg-[#333] text-white flex items-center justify-center text-[10px]" title="인쇄">🖨</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 본문 영역 -->
+    <main class="max-w-[1200px] w-full mx-auto px-4 py-8 flex-1">
+      <!-- 8개 탭 바 -->
+      <div class="grid grid-cols-4 sm:grid-cols-8 border border-gray-200 bg-[#f6f6f6] text-[13px] font-medium text-[#444]">
+        <button onclick="showInfoModal('기본계획', '2027학년도 수시모집 기본계획 안내입니다.')" class="py-3 border-r border-b sm:border-b-0 border-gray-200 hover:bg-gray-100">기본계획</button>
+        <button onclick="switchView('guidelines')" class="py-3 border-r border-b sm:border-b-0 border-gray-200 bg-[#19b88b] text-white font-bold">모집요강</button>
+        <button onclick="showInfoModal('FAQ', '자주 묻는 질문 페이지입니다.')" class="py-3 border-r border-b sm:border-b-0 border-gray-200 hover:bg-gray-100">FAQ</button>
+        <button onclick="showInfoModal('Q&A', '입학상담 Q&A 게시판입니다.')" class="py-3 border-r border-b sm:border-b-0 border-gray-200 hover:bg-gray-100">Q&amp;A</button>
+        <button onclick="showInfoModal('자료실', '입시 자료실입니다.')" class="py-3 border-r border-gray-200 hover:bg-gray-100">자료실</button>
+        <button onclick="showInfoModal('성적산출', '학생부 성적산출 프로그램입니다.')" class="py-3 border-r border-gray-200 hover:bg-gray-100">성적산출</button>
+        <button onclick="showInfoModal('지원자현황', '실시간 경쟁률 및 지원자현황입니다.')" class="py-3 border-r border-gray-200 hover:bg-gray-100">지원자현황</button>
+        <button onclick="switchView('results')" class="py-3 hover:bg-gray-100 font-semibold text-[#003876]">합격자조회</button>
+      </div>
+
+      <h2 class="text-[22px] font-bold text-[#111] mt-8 mb-4">모집요강</h2>
+
+      <!-- 캠퍼스 선택 박스 -->
+      <div class="border border-gray-200 bg-white px-6 py-4 flex flex-col sm:flex-row gap-4 sm:gap-14 mb-6">
+        <button id="campus-btn-busan" onclick="selectCampus('busan')" class="flex items-center gap-2.5 text-left font-bold text-[#111]">
+          <span class="w-2.5 h-2.5 bg-[#19b88b] inline-block"></span>
+          <span>부산,양산,밀양캠퍼스(現부산대학교)</span>
+        </button>
+        <button id="campus-btn-yeonje" onclick="selectCampus('yeonje')" class="flex items-center gap-2.5 text-left font-medium text-[#555] hover:text-[#111]">
+          <span class="w-2.5 h-2.5 bg-[#19b88b] inline-block"></span>
+          <span>연제캠퍼스(現부산교육대학교)</span>
+        </button>
+      </div>
+
+      <!-- 다운로드 툴바 -->
+      <div class="border border-gray-300 border-t-2 border-t-[#333] bg-[#fafafa] px-5 py-3 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="text-[13px] font-bold text-[#222]">모집요강 다운로드</span>
+          <button onclick="showInfoModal('HWP 다운로드', '모집요강 한글(HWP) 파일 다운로드를 시작합니다.')" class="bg-[#6fb3f2] hover:bg-[#5aa3e8] text-white text-[12px] font-bold px-6 py-1.5">HWP</button>
+          <button onclick="showInfoModal('PDF 다운로드', '모집요강 PDF 파일 다운로드를 시작합니다.')" class="bg-[#19b88b] hover:bg-[#149e77] text-white text-[12px] font-bold px-6 py-1.5">PDF</button>
+        </div>
+        <div class="flex items-center gap-5 text-[12px] font-semibold text-[#333]">
+          <button onclick="showInfoModal('PDF 뷰어', 'PDF 뷰어 다운로드 안내입니다.')" class="hover:underline">PDF 뷰어 받기</button>
+          <button onclick="changePdfZoom(20)" class="hover:underline">100% 크게보기</button>
+        </div>
+      </div>
+
+      <!-- 다크 테마 PDF 뷰어 목업 -->
+      <div class="bg-[#2b2d30] text-white mt-0 border border-[#222]">
+        <div class="bg-[#323639] px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 border-b border-black/30 text-[12px]">
+          <span id="pdf-filename" class="font-medium truncate">RF(0)_260831172054.pdf</span>
+          <div class="flex items-center gap-3">
+            <button onclick="changePdfPage(-1)" class="px-2 py-0.5 bg-[#202124] hover:bg-black/60 rounded">&lt;</button>
+            <span><strong id="pdf-page-num">1</strong> / 83</span>
+            <button onclick="changePdfPage(1)" class="px-2 py-0.5 bg-[#202124] hover:bg-black/60 rounded">&gt;</button>
+            <span class="text-gray-500">|</span>
+            <button onclick="changePdfZoom(-10)" class="px-2 py-0.5 bg-[#202124] hover:bg-black/60 rounded">−</button>
+            <span id="pdf-zoom-text" class="w-10 text-center">98%</span>
+            <button onclick="changePdfZoom(10)" class="px-2 py-0.5 bg-[#202124] hover:bg-black/60 rounded">+</button>
+          </div>
+        </div>
+
+        <div class="h-[460px] flex overflow-hidden">
+          <!-- 좌측 썸네일 -->
+          <div class="hidden sm:flex flex-col gap-4 w-[130px] bg-[#242629] p-4 overflow-y-auto pdf-scroll border-r border-black/30">
+            <button onclick="setPdfPage(1)" id="thumb-1" class="border-2 border-[#7aaef7] bg-[#1e5cb3] aspect-[3/4] flex flex-col items-center justify-center p-2 text-[9px] text-white">
+              <span class="font-bold">2027</span><span>모집요강</span>
+            </button>
+            <button onclick="setPdfPage(2)" id="thumb-2" class="border-2 border-transparent bg-white aspect-[3/4] text-[#333] text-[9px] flex items-center justify-center">목차</button>
+            <button onclick="setPdfPage(3)" id="thumb-3" class="border-2 border-transparent bg-white aspect-[3/4] text-[#333] text-[9px] flex items-center justify-center">공통사항</button>
+          </div>
+
+          <!-- 메인 PDF 페이지 -->
+          <div class="flex-1 bg-[#525659] overflow-auto pdf-scroll p-6 flex items-start justify-center">
+            <div id="pdf-cover-page" class="bg-[#1e5cb3] w-full max-w-[460px] min-h-[400px] shadow-2xl p-10 text-white flex flex-col justify-between origin-top transition-transform">
+              <div>
+                <div class="text-[22px] font-extrabold tracking-widest opacity-90">PNU 80th</div>
+                <p class="text-[11px] opacity-80">SINCE 1946</p>
+              </div>
+              <div class="border-l-4 border-white/80 pl-5 my-8">
+                <p class="text-[30px] font-bold">2027</p>
+                <p class="text-[24px] font-bold leading-snug">부산대학교<br/>수시모집요강</p>
+                <p id="pdf-campus-subtitle" class="text-[14px] mt-2 opacity-90">(부산,양산,밀양캠퍼스)</p>
+              </div>
+              <p id="pdf-page-indicator" class="text-[11px] opacity-75">1페이지 미리보기 · 원문 PDF 아님</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- 공통 푸터 -->
+    <footer class="w-full mt-10">
+      <div class="bg-[#333333] text-[#d4d4d4] text-[11px]">
+        <div class="max-w-[1200px] mx-auto px-4 py-3 flex flex-wrap gap-2">
+          <button onclick="showInfoModal('홈페이지의견수렴', '의견수렴 페이지입니다.')" class="hover:text-white">홈페이지의견수렴</button><span>·</span>
+          <button onclick="showInfoModal('개인정보처리방침', '개인정보처리방침 안내입니다.')" class="hover:text-white font-semibold">개인정보처리방침</button><span>·</span>
+          <button onclick="showInfoModal('위치안내', '부산대학교 금정구 캠퍼스 위치안내입니다.')" class="hover:text-white">위치안내</button><span>·</span>
+          <button onclick="showInfoModal('사이트맵', '입학정보 사이트맵입니다.')" class="hover:text-white">사이트맵</button>
+        </div>
+      </div>
+      <div class="bg-white border-t border-gray-200 py-6">
+        <div class="max-w-[1200px] mx-auto px-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="text-[11px] text-[#555] leading-relaxed">
+            <p>(46241) 부산광역시 금정구 부산대학로63번길 2</p>
+            <p>(학부)051-510-1202~1203, 1063~1064 (외국인)3856</p>
+            <p class="mt-0.5 font-medium text-[#333]">COPYRIGHT 2016 PUSAN NATIONAL UNIVERSITY. ALL RIGHTS RESERVED.</p>
+          </div>
+          <div class="relative">
+            <button onclick="togglePnuLinks(this)" class="w-[156px] bg-[#666] hover:bg-[#555] text-white text-[12px] px-3.5 py-2 flex items-center justify-between">
+              <span>PNU Link</span><span class="text-[10px]">▲</span>
+            </button>
+            <div class="pnu-link-menu absolute bottom-full left-0 w-full bg-white border border-gray-300 shadow-lg text-[12px] z-20">
+              <button onclick="showInfoModal('부산대학교', '부산대학교 대표 홈페이지')" class="block w-full text-left px-3 py-2 hover:bg-gray-100">부산대학교</button>
+              <button onclick="showInfoModal('도서관', '부산대학교 도서관')" class="block w-full text-left px-3 py-2 hover:bg-gray-100">도서관</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- =========================================================
+       [화면 4] 수시모집 > 합격자조회
+       - 테스트 수험번호: 41001001 / 생년월일: 070131
+  ========================================================= -->
+  <section id="view-results" class="view-section bg-white">
+    <!-- 상단 유틸리티 바 -->
+    <div class="w-full bg-[#003876] text-white text-[12px]">
+      <div class="max-w-[1200px] mx-auto px-4 h-[34px] flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <button onclick="showInfoModal('일반대학원', '일반대학원 입학 안내입니다.')" class="hover:underline">일반대학원</button>
+          <button onclick="showInfoModal('전문대학원', '전문대학원 입학 안내입니다.')" class="hover:underline">전문대학원</button>
+          <button onclick="showInfoModal('특수대학원', '특수대학원 입학 안내입니다.')" class="hover:underline">특수대학원</button>
+        </div>
+        <div class="flex items-center gap-4">
+          <button onclick="switchView('portal')" class="hover:underline font-medium">입시정보 홈</button>
+          <button onclick="showInfoModal('부산대학교', '부산대학교 대표 홈페이지로 이동합니다.')" class="hover:underline">부산대학교 바로가기 &gt;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 메인 GNB 헤더 -->
+    <header class="w-full bg-white border-b border-gray-200">
+      <div class="max-w-[1200px] mx-auto pl-4 h-[64px] flex items-center justify-between">
+        <button onclick="switchView('undergrad')" class="flex items-center gap-2 shrink-0">
+          <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="29" stroke="#003876" stroke-width="2.5" fill="#fff"/>
+            <circle cx="32" cy="32" r="22" stroke="#003876" stroke-width="1.2" fill="#fff"/>
+            <path d="M18 35C18 27 24 21 32 21C40 21 46 27 46 35H18Z" fill="#008b63"/>
+          </svg>
+          <div class="text-left leading-none">
+            <div class="text-[16px] font-bold text-[#003876]">부산대학교</div>
+            <div class="text-[7px] font-semibold text-[#003876]">PUSAN NATIONAL UNIVERSITY</div>
+          </div>
+          <span class="h-5 w-[1px] bg-gray-300 mx-1.5"></span>
+          <span class="text-[15px] font-bold text-[#003876]">학부입학안내</span>
+        </button>
+
+        <nav class="hidden lg:flex items-center gap-6 text-[14px] font-semibold text-[#222]">
+          <button onclick="switchView('guidelines')" class="text-[#003876]">수시모집</button>
+          <button onclick="showInfoModal('정시모집', '정시모집 안내 메뉴입니다.')" class="hover:text-[#003876]">정시모집</button>
+          <button onclick="showInfoModal('편입학', '편입학 안내 메뉴입니다.')" class="hover:text-[#003876]">편입학</button>
+          <button onclick="showInfoModal('재외국민', '재외국민 전형 안내 메뉴입니다.')" class="hover:text-[#003876]">재외국민</button>
+          <button onclick="showInfoModal('Int\'l student', 'International Student Admissions')" class="hover:text-[#003876]">Int’l student</button>
+          <button onclick="showInfoModal('입학도우미', '입학도우미 메뉴입니다.')" class="hover:text-[#003876]">입학도우미</button>
+          <button onclick="showInfoModal('입학정보', '입학정보 메뉴입니다.')" class="hover:text-[#003876]">입학정보</button>
+          <button onclick="showInfoModal('학교정보', '학교정보 메뉴입니다.')" class="hover:text-[#003876]">학교정보</button>
+        </nav>
+
+        <button onclick="toggleMobileMenu()" class="w-[58px] h-full bg-[#f5a623] hover:bg-[#e09416] text-white flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 서브 배너 -->
+    <div class="sub-banner-bg w-full h-[132px] flex items-center">
+      <div class="max-w-[1200px] w-full mx-auto px-4">
+        <h1 class="text-[32px] font-bold text-[#003876]">수시모집</h1>
+        <p class="text-[13px] text-[#1e293b] mt-1">부산대학교 학부입학을 위한 수시모집 안내 입니다.</p>
+      </div>
+    </div>
+
+    <!-- 브레드크럼 바 -->
+    <div class="w-full border-b border-gray-200 bg-white">
+      <div class="max-w-[1200px] mx-auto px-4 h-[42px] flex items-center justify-between text-[12px] text-[#555]">
+        <div class="flex items-center h-full">
+          <button onclick="switchView('undergrad')" class="px-3 h-full border-r border-gray-200 hover:bg-gray-50 flex items-center" title="메인">🏠</button>
+          <div class="px-4 h-full border-r border-gray-200 flex items-center">수시모집 ▾</div>
+          <div class="px-3 h-full border-r border-gray-200 flex items-center">
+            <select aria-label="하위 메뉴" onchange="switchView(this.value)" class="bg-transparent text-[12px] focus:outline-none cursor-pointer">
+              <option value="guidelines">모집요강</option>
+              <option value="results" selected>합격자조회</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="changeFontScale(-0.08)" class="w-6 h-6 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-100">−</button>
+          <button onclick="changeFontScale(0.08)" class="w-6 h-6 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-100">+</button>
+          <button onclick="window.print()" class="w-6 h-6 rounded-full bg-[#333] text-white flex items-center justify-center text-[10px]" title="인쇄">🖨</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 본문 영역 -->
+    <main class="max-w-[1200px] w-full mx-auto px-4 py-8 flex-1">
+      <!-- 8개 탭 바 -->
+      <div class="grid grid-cols-4 sm:grid-cols-8 border border-gray-200 bg-[#f6f6f6] text-[13px] font-medium text-[#444]">
+        <button onclick="showInfoModal('기본계획', '2027학년도 수시모집 기본계획 안내입니다.')" class="py-3 border-r border-b sm:border-b-0 border-gray-200 hover:bg-gray-100">기본계획</button>
+        <button onclick="switchView('guidelines')" class="py-3 border-r border-b sm:border-b-0 border-gray-200 hover:bg-gray-100">모집요강</button>
+        <button onclick="showInfoModal('FAQ', '자주 묻는 질문 페이지입니다.')" class="py-3 border-r border-b sm:border-b-0 border-gray-200 hover:bg-gray-100">FAQ</button>
+        <button onclick="showInfoModal('Q&A', '입학상담 Q&A 게시판입니다.')" class="py-3 border-r border-b sm:border-b-0 border-gray-200 hover:bg-gray-100">Q&amp;A</button>
+        <button onclick="showInfoModal('자료실', '입시 자료실입니다.')" class="py-3 border-r border-gray-200 hover:bg-gray-100">자료실</button>
+        <button onclick="showInfoModal('성적산출', '학생부 성적산출 프로그램입니다.')" class="py-3 border-r border-gray-200 hover:bg-gray-100">성적산출</button>
+        <button onclick="showInfoModal('지원자현황', '실시간 경쟁률 및 지원자현황입니다.')" class="py-3 border-r border-gray-200 hover:bg-gray-100">지원자현황</button>
+        <button onclick="switchView('results')" class="py-3 bg-[#19b88b] text-white font-bold">합격자조회</button>
+      </div>
+
+      <h2 class="text-[22px] font-bold text-[#111] mt-8 mb-4">합격자조회</h2>
+
+	      <div id="lookup">
+	      <div class="border border-gray-200 bg-white p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-8 mb-8">
+	        <svg class="w-28 h-24 shrink-0" viewBox="0 0 120 100" fill="none" aria-hidden="true">
+	          <rect x="18" y="14" width="74" height="62" rx="4" fill="#f3f4f6" stroke="#cbd5e1" stroke-width="2"/>
+	          <rect x="28" y="26" width="40" height="5" rx="2" fill="#94a3b8"/>
+	          <rect x="28" y="38" width="54" height="4" rx="2" fill="#cbd5e1"/>
+	          <rect x="28" y="48" width="48" height="4" rx="2" fill="#cbd5e1"/>
+	          <circle cx="84" cy="64" r="14" fill="#f59e0b"/>
+	          <circle cx="84" cy="64" r="9" fill="#fef3c7"/>
+	          <path d="M77 75L73 92L84 86L95 92L91 75" fill="#d97706"/>
+	        </svg>
+	        <div>
+          <h3 class="text-[18px] font-bold text-[#008b63] mb-3">수시모집 합격자 조회 화면 예시</h3>
+          <p class="text-[13px] text-[#333] leading-relaxed">1. 실제 합격 여부는 <a href="https://go.pusan.ac.kr" target="_blank" rel="noopener noreferrer" class="font-semibold underline text-[#003876]">부산대학교 공식 입학처</a>에서 확인해야 합니다.</p>
+          <p class="text-[13px] text-[#333] leading-relaxed mt-1">2. 이 페이지는 비공식 예시이며 실제 지원자 정보와 연결되어 있지 않습니다.</p>
+        </div>
+      </div>
+
+      <!-- 조회 입력 폼 테이블 -->
+      <form id="lookupForm" onsubmit="return false" autocomplete="off" class="border-t-2 border-[#19b88b]">
+        <div class="flex flex-col sm:flex-row border-b border-gray-200">
+          <div class="sm:w-[190px] px-4 py-4 font-semibold text-[13px] bg-gray-50 sm:bg-transparent flex items-center sm:justify-center">응시년도</div>
+          <div class="flex-1 px-4 py-3.5">
+            <select id="exam-year" class="border border-gray-300 px-3 py-1.5 text-[13px] w-[160px] focus:outline-none focus:border-[#19b88b]">
+              <option value="2027">2027학년도</option>
+              <option value="2026">2026학년도</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row border-b border-gray-200">
+          <div class="sm:w-[190px] px-4 py-4 font-semibold text-[13px] bg-gray-50 sm:bg-transparent flex items-center sm:justify-center">모집구분</div>
+          <div class="flex-1 px-4 py-3.5 flex items-center gap-2 text-[13px]">
+            <input type="radio" id="type-first" name="applyType" checked class="accent-[#19b88b]" />
+            <label for="type-first">수시 최초 합격자</label>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row border-b border-gray-200">
+          <div class="sm:w-[190px] px-4 py-4 font-semibold text-[13px] bg-gray-50 sm:bg-transparent flex items-center sm:justify-center">수험번호</div>
+          <div class="flex-1 px-4 py-3.5 flex flex-wrap items-center gap-3">
+            <input id="input-exam-no" inputmode="numeric" aria-label="수험번호" type="text" class="border border-gray-300 px-3 py-1.5 text-[13px] w-[160px] focus:outline-none focus:border-[#19b88b]" />
+            <span class="text-[12px] text-[#666]">원서접수후 부여받은 8자리 숫자 : 예)41001001</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row border-b border-gray-200">
+          <div class="sm:w-[190px] px-4 py-4 font-semibold text-[13px] bg-gray-50 sm:bg-transparent flex items-center sm:justify-center">생년월일</div>
+          <div class="flex-1 px-4 py-3.5 flex flex-wrap items-center gap-3">
+            <input id="input-birth" inputmode="numeric" aria-label="생년월일" type="text" class="border border-gray-300 px-3 py-1.5 text-[13px] w-[160px] focus:outline-none focus:border-[#19b88b]" />
+            <span class="text-[12px] text-[#666]">2007년 1월 31일 인 경우 : 예)070131</span>
+          </div>
+        </div>
+
+        <div class="mt-9 flex flex-col items-center gap-3">
+          <p role="alert" id="feedback" style="color:#a42d20">조회 기능이 실행되지 않으면 파일을 다운로드해 Chrome 또는 Edge에서 열어 주세요.</p><button type="button" id="checkResult" class="bg-[#27c499] hover:bg-[#1fa882] text-white font-semibold text-[14px] px-14 py-2.5 shadow-sm transition-colors">
+            확인
+          </button>
+          
+        </div>
+      </form></div>
+<section hidden id="outcome" tabindex="-1" aria-label="비공식 예시 결과">
+<div class="summary">
+<svg width="184" height="106" viewBox="0 0 184 106" aria-hidden="true">
+<path fill="#dae3eb" d="M54 64h18l5 25H49zM29 89h72v5H29z"/>
+<rect x="4" y="6" width="120" height="73" rx="6" fill="#e7eff6"/>
+<rect x="8" y="10" width="112" height="54" rx="3" fill="#278ad5"/>
+<path fill="#71cdf6" d="M8 10h89L43 64H8Z"/>
+<circle cx="60" cy="37" r="18" fill="none" stroke="white" stroke-width="3"/>
+<path d="M51 37l7 7 12-15" fill="none" stroke="white" stroke-width="4"/>
+<path d="M96 28h64v68H96z" stroke="#9eafbd" stroke-width="2" fill="white"/>
+<path d="M106 43h43m-43 12h43m-43 12h30" stroke="#cbdbe7" stroke-width="4"/>
+<path d="M142 93l26-49 10 6-28 47-12 6z" fill="#efa51a"/>
+</svg>
+<h3>조윤성님, 수시모집 <strong>합격</strong> 화면 예시입니다.</h3>
+<b>비공식 예시 결과 · 실제 합격 증빙으로 사용할 수 없습니다.</b>
+</div>
+<dl><div><dt>전형구분</dt><dd>특기자전형</dd></div><div><dt>수험번호</dt><dd>42113027</dd></div><div><dt>지원학과</dt><dd>AI컴퓨터공학부(인공지능전공)</dd></div><div><dt>생년월일</dt><dd>080107</dd></div><div><dt>출신고교</dt><dd>신갈고</dd></div><div><dt>성명</dt><dd>조윤성</dd></div></dl>
+<button id="again" type="button">다시 조회</button>
+</section>
+<script>
+const byId=id=>document.getElementById(id);
+function resetLookup(){
+ byId('lookup').hidden=false;
+ byId('outcome').hidden=true;
+ byId('feedback').textContent='';
+ byId('lookupForm').reset();
+}
+byId('again').onclick=()=>{resetLookup();byId('input-exam-no').focus()};
+function checkEntry(){
+ const no=byId('input-exam-no').value.trim(), birth=byId('input-birth').value.trim();
+ let msg='';
+ if(!/^[0-9]{8}$/.test(no))msg='수험번호를 숫자 8자리로 입력해 주세요.';
+ else if(!/^[0-9]{6}$/.test(birth))msg='생년월일을 숫자 6자리로 입력해 주세요.';
+ else if(no!=='42113027'||birth!=='080107'||byId('exam-year').value!=='2027')msg='일치하는 정보가 없습니다. 학년도와 입력값을 확인해 주세요.';
+ byId('feedback').textContent=msg;
+ if(msg)return;
+ byId('lookup').hidden=true;
+ const panel=byId('outcome');
+ panel.hidden=false;
+ panel.focus();
+ panel.scrollIntoView({block:'start'});
+}
+byId('checkResult').onclick=checkEntry;
+byId('lookupForm').onkeydown=function(e){
+ if(e.key==='Enter' && e.target.tagName==='INPUT'){e.preventDefault();checkEntry()}
+};
+byId('feedback').textContent='';
+</script>
+    </main>
+
+    <!-- 공통 푸터 -->
+    <footer class="w-full mt-10">
+      <div class="bg-[#333333] text-[#d4d4d4] text-[11px]">
+        <div class="max-w-[1200px] mx-auto px-4 py-3 flex flex-wrap gap-2">
+          <button onclick="showInfoModal('홈페이지의견수렴', '의견수렴 페이지입니다.')" class="hover:text-white">홈페이지의견수렴</button><span>·</span>
+          <button onclick="showInfoModal('개인정보처리방침', '개인정보처리방침 안내입니다.')" class="hover:text-white font-semibold">개인정보처리방침</button><span>·</span>
+          <button onclick="showInfoModal('위치안내', '부산대학교 금정구 캠퍼스 위치안내입니다.')" class="hover:text-white">위치안내</button><span>·</span>
+          <button onclick="showInfoModal('사이트맵', '입학정보 사이트맵입니다.')" class="hover:text-white">사이트맵</button>
+        </div>
+      </div>
+      <div class="bg-white border-t border-gray-200 py-6">
+        <div class="max-w-[1200px] mx-auto px-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="text-[11px] text-[#555] leading-relaxed">
+            <p>(46241) 부산광역시 금정구 부산대학로63번길 2</p>
+            <p>(학부)051-510-1202~1203, 1063~1064 (외국인)3856</p>
+            <p class="mt-0.5 font-medium text-[#333]">COPYRIGHT 2016 PUSAN NATIONAL UNIVERSITY. ALL RIGHTS RESERVED.</p>
+          </div>
+          <div class="relative">
+            <button onclick="togglePnuLinks(this)" class="w-[156px] bg-[#666] hover:bg-[#555] text-white text-[12px] px-3.5 py-2 flex items-center justify-between">
+              <span>PNU Link</span><span class="text-[10px]">▲</span>
+            </button>
+            <div class="pnu-link-menu absolute bottom-full left-0 w-full bg-white border border-gray-300 shadow-lg text-[12px] z-20">
+              <button onclick="showInfoModal('부산대학교', '부산대학교 대표 홈페이지')" class="block w-full text-left px-3 py-2 hover:bg-gray-100">부산대학교</button>
+              <button onclick="showInfoModal('도서관', '부산대학교 도서관')" class="block w-full text-left px-3 py-2 hover:bg-gray-100">도서관</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- =========================================================
+       [공통 UI] 전체메뉴 드로어 & 커스텀 알림 모달
+  ========================================================= -->
+  <div id="mobile-menu-drawer" class="fixed inset-0 bg-black/50 z-50 hidden justify-end" onclick="if(event.target === this) toggleMobileMenu()">
+    <div class="w-[280px] bg-white h-full shadow-2xl flex flex-col">
+      <div class="h-[64px] bg-[#003876] text-white px-5 flex items-center justify-between">
+        <span class="font-bold text-[16px]">전체메뉴</span>
+        <button onclick="toggleMobileMenu()" class="text-2xl leading-none">&times;</button>
+      </div>
+      <div class="p-4 flex flex-col gap-1 text-[14px] font-medium">
+        <button onclick="switchView('portal'); toggleMobileMenu();" class="text-left px-3 py-3 rounded hover:bg-gray-100 text-[#003876] font-bold">1. 입시정보 홈 (포털)</button>
+        <button onclick="switchView('undergrad'); toggleMobileMenu();" class="text-left px-3 py-3 rounded hover:bg-gray-100">2. 학부입학안내 메인</button>
+        <button onclick="switchView('guidelines'); toggleMobileMenu();" class="text-left px-3 py-3 rounded hover:bg-gray-100">3. 수시모집 &gt; 모집요강</button>
+        <button onclick="switchView('results'); toggleMobileMenu();" class="text-left px-3 py-3 rounded hover:bg-gray-100">4. 수시모집 &gt; 합격자조회</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="custom-modal" class="fixed inset-0 bg-black/50 z-[60] hidden items-center justify-center p-4" onclick="if(event.target === this) closeModal()">
+    <div class="bg-white rounded-[4px] shadow-2xl max-w-[440px] w-full overflow-hidden">
+      <div id="modal-header" class="bg-[#003876] text-white px-5 py-3.5 flex items-center justify-between">
+        <h3 id="modal-title" class="font-bold text-[15px]">알림</h3>
+        <button onclick="closeModal()" class="text-xl leading-none hover:opacity-80">&times;</button>
+      </div>
+      <div id="modal-body" class="p-6 text-[14px] text-[#333] leading-relaxed"></div>
+      <div class="bg-gray-50 px-5 py-3 flex justify-end border-t border-gray-200">
+        <button onclick="closeModal()" class="bg-[#003876] hover:bg-[#002855] text-white text-[13px] font-semibold px-6 py-2 rounded-[2px]">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       [JavaScript] 화면 전환 및 인터랙션 로직
+    ========================================================= */
+    let currentPdfPage = 1;
+    let currentPdfZoom = 98;
+    let fontScale = 1;
+
+    // 4개 화면 전환 함수
+    function switchView(viewName) {
+      if (!['portal', 'undergrad', 'guidelines', 'results'].includes(viewName)) viewName = 'portal';
+      resetLookup();
+      const nextHash = viewName === 'portal' ? '' : '#' + viewName;
+      if (window.location.hash !== nextHash) history.pushState(null, '', window.location.pathname + nextHash);
+      const views = ['portal', 'undergrad', 'guidelines', 'results'];
+      views.forEach((v) => {
+        const el = document.getElementById('view-' + v);
+        if (el) el.classList.toggle('active', v === viewName);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 캠퍼스 선택 (화면 3)
+    function selectCampus(campus) {
+      const btnBusan = document.getElementById('campus-btn-busan');
+      const btnYeonje = document.getElementById('campus-btn-yeonje');
+      const subtitle = document.getElementById('pdf-campus-subtitle');
+      const filename = document.getElementById('pdf-filename');
+
+      if (campus === 'busan') {
+        btnBusan.className = 'flex items-center gap-2.5 text-left font-bold text-[#111]';
+        btnYeonje.className = 'flex items-center gap-2.5 text-left font-medium text-[#555] hover:text-[#111]';
+        subtitle.textContent = '(부산,양산,밀양캠퍼스)';
+        filename.textContent = 'RF(0)_260831172054.pdf';
+      } else {
+        btnYeonje.className = 'flex items-center gap-2.5 text-left font-bold text-[#111]';
+        btnBusan.className = 'flex items-center gap-2.5 text-left font-medium text-[#555] hover:text-[#111]';
+        subtitle.textContent = '(연제캠퍼스 - 現부산교육대학교)';
+        filename.textContent = 'RF(1)_260831172108_yeonje.pdf';
+      }
+    }
+
+    // PDF 뷰어 페이지/확대 제어 (화면 3)
+    function setPdfPage(page) {
+      currentPdfPage = Math.max(1, Math.min(83, page));
+      document.getElementById('pdf-page-num').textContent = currentPdfPage;
+      document.getElementById('pdf-page-indicator').textContent = `${currentPdfPage}페이지 미리보기 · 원문 PDF 아님`;
+      [1, 2, 3].forEach((n) => {
+        const t = document.getElementById('thumb-' + n);
+        if (t) {
+          t.classList.toggle('border-[#7aaef7]', n === currentPdfPage);
+          t.classList.toggle('border-transparent', n !== currentPdfPage);
+        }
+      });
+    }
+    function changePdfPage(delta) { setPdfPage(currentPdfPage + delta); }
+    function changePdfZoom(delta) {
+      currentPdfZoom = Math.max(60, Math.min(140, currentPdfZoom + delta));
+      document.getElementById('pdf-zoom-text').textContent = currentPdfZoom + '%';
+      document.getElementById('pdf-cover-page').style.transform = `scale(${currentPdfZoom / 100})`;
+    }
+
+    // 글자 크기 조절
+    function changeFontScale(delta) {
+      fontScale = Math.max(0.85, Math.min(1.25, fontScale + delta));
+      document.documentElement.style.fontSize = `${16 * fontScale}px`;
+    }
+
+    // 합격자 조회 폼 제출 (화면 4) - 실제 입학처 데이터와 연결되지 않은 예시 화면
+    // 전체메뉴 / 푸터 드롭다운 / 모달
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobile-menu-drawer');
+      drawer.classList.toggle('hidden');
+      drawer.classList.toggle('flex');
+    }
+    function togglePnuLinks(btn) {
+      btn.nextElementSibling.classList.toggle('open');
+    }
+    function showInfoModal(title, htmlContent, headerColor = '#003876') {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = htmlContent;
+      document.getElementById('modal-header').style.backgroundColor = headerColor;
+      const modal = document.getElementById('custom-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closeModal() {
+      const modal = document.getElementById('custom-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    window.addEventListener('hashchange', () => switchView(window.location.hash.slice(1) || 'portal'));
+    switchView(window.location.hash.slice(1) || 'portal');
+  </script>
+</body>
+</html>
